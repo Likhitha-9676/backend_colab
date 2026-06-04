@@ -1,0 +1,2 @@
+studentId=STU001
+courseId=6a2104a0f6edfda9fe87c118
