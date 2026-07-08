@@ -1,0 +1,359 @@
+:root {
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --primary-color: #4f46e5;
+  --primary-hover: #3730a3;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #f1f5f9;
+  --purple-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+.lernx-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1.5fr 3fr 1.5fr;
+  align-items: center;
+  height: 3.5rem;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 850;
+  font-size: 1.5rem;
+  color: var(--text-main);
+  justify-self: start;
+}
+
+.logo-icon {
+  background: var(--purple-gradient);
+  color: white;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+}
+
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.logo-highlight {
+  background: var(--purple-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  outline: none;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-main);
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-main);
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before {
+  top: -6px;
+}
+
+.hamburger::after {
+  bottom: -6px;
+}
+
+.hamburger.open {
+  background: transparent;
+}
+
+.hamburger.open::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.hamburger.open::after {
+  transform: rotate(-45deg);
+  bottom: 0;
+}
+
+/* Navbar Menu wrapping both center links and right buttons */
+.navbar-menu {
+  display: contents;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.875rem;
+  margin: 0;
+  padding: 0;
+  justify-self: center;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+  /* CURSOR FIX: Use specific properties, NOT 'all' — 'all' includes
+     transform which would animate translateY shifts and break the cursor */
+  transition: color 0.2s ease, background-color 0.2s ease;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-link:hover {
+  color: #7c3aed;
+  text-shadow: 0 0 15px rgba(124, 58, 237, 0.35);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--purple-gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+  width: 100%;
+}
+
+.nav-link.active-link {
+  color: var(--primary-color);
+}
+
+.auth-buttons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.guest-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-login {
+  color: var(--primary-color);
+  font-weight: 650;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-login:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.btn-signup {
+  background: var(--purple-gradient);
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  transition: box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(168, 85, 247, 0.2);
+}
+
+.btn-signup:hover {
+  box-shadow: 0 6px 14px rgba(168, 85, 247, 0.3);
+}
+
+.user-profile-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.profile-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.2s ease;
+}
+
+.profile-icon-btn:hover {
+  filter: brightness(1.1);
+}
+
+.avatar-svg {
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}
+
+.btn-logout {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  line-height: 1;
+}
+
+.btn-logout:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  border-color: #fca5a5;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1);
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-menu {
+    position: absolute;
+    top: 4rem;
+    left: 0;
+    width: 100%;
+    background: var(--bg-primary);
+    display: none;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  }
+
+  .navbar-menu.is-active {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    justify-self: stretch;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  .auth-buttons,
+  .guest-menu,
+  .user-profile-menu {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    text-align: center;
+    justify-self: stretch;
+  }
+
+  .profile-icon-btn {
+    justify-content: center;
+  }
+}
+
+/* ===================================================
+   NAVBAR ALIGNMENT FIX (Task 2)
+   =================================================== */
+
+/* Navbar right section containing profile icon + logout button */
+.navbar-right,
+[class*="navbar-right"],
+[class*="nav-right"],
+[class*="NavRight"],
+.user-profile-menu {
+  display: flex;
+  align-items: center;      /* vertically centers all children */
+  gap: 12px;                /* consistent spacing between items */
+  height: 100%;             /* fill full navbar height */
+}
+
+/* Profile icon */
+.navbar-right .profile-icon,
+.navbar-right [class*="profile-icon"],
+.navbar-right [class*="ProfileIcon"],
+.profile-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Logout button */
+.navbar-right .logout-btn,
+.navbar-right button,
+.navbar-right [class*="logout"],
+.btn-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 16px;
+  line-height: 1;
+  /* Remove any top/bottom margin that may be pushing it down */
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}

@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.hero {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, sans-serif;
+  position: relative;
+}
+
+/* Subtle background ambient glow lines to create premium depth */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.04) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================= LEFT CONTENT PANEL ================= */
+.hero-left {
+  flex: 1.1;
+}
+
+.hero-left h1 {
+  font-size: 40px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 16px 0;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* Eye-catching purple-blue brand gradient for key text emphasis */
+.hero-gradient-text {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-left p {
+  font-size: 16px;
+  color: #475569;
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 0 28px 0;
+  font-weight: 400;
+}
+
+.hero-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-btn:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+}
+
+.hero-btn:active {
+  transform: translateY(0);
+}
+
+/* ================= RIGHT GRAPHIC VISUAL ================= */
+.hero-right {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+/* Modern tech canvas instead of basic gradient shapes */
+.hero-card {
+  width: 100%;
+  max-width: 360px;
+  height: 240px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 30px -10px rgba(15, 23, 42, 0.3),
+    0 20px 40px -12px rgba(15, 23, 42, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tech Grid Pattern Overlay */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Clean abstract UI design nodes instead of raw shapes */
+.tech-glow-circle {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  position: absolute;
+  animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Sleek Premium Glassmorphism Floating Badge */
+.glass-stat-badge {
+  position: absolute;
+  bottom: 40px;
+  left: -20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: floatBadge 6s ease-in-out infinite;
+}
+
+.badge-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #3b82f6, #7c3aed);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.badge-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.badge-text {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media(max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero-left h1 {
+    font-size: 34px;
+  }
+
+  .hero-left p {
+    font-size: 15px;
+    margin: 0 auto 24px auto;
+  }
+
+  .hero-right {
+    width: 100%;
+  }
+
+  .hero-card {
+    height: 260px;
+  }
+
+  .glass-stat-badge {
+    left: 20px;
+    bottom: -15px;
+  }
+}

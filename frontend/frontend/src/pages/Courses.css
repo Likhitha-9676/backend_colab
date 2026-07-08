@@ -1,0 +1,236 @@
+.courses-page-container {
+  width: 100%;
+  min-height: calc(100vh - 4rem);
+  padding-bottom: 1.5rem;
+}
+
+.courses-header-section {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: white;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.courses-header-content {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.navigation-controls {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
+.btn-hierarchy-back {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-hierarchy-back:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(-2px);
+}
+
+.courses-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 850;
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.5px;
+}
+
+.courses-section-subtitle {
+  color: #c7d2fe;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.courses-main-viewport {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Spinner & Status views */
+.viewport-loading-state,
+.viewport-error-state,
+.viewport-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+  background: var(--bg-primary);
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.lms-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f4f6;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.viewport-loading-state p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.error-icon, .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.viewport-error-state h3, .viewport-empty-state h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 750;
+  margin: 0 0 0.5rem 0;
+  color: #0f172a;
+}
+
+.viewport-error-state p, .viewport-empty-state p {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem 0;
+  max-width: 400px;
+}
+
+.btn-lms-retry {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-lms-retry:hover {
+  background-color: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* Hierarchy Cards Grid (Udemy category layout) */
+.hierarchy-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.hierarchy-item-card {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 1.2rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.card-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hierarchy-item-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.hierarchy-item-card:hover .card-top-accent {
+  opacity: 1;
+}
+
+.hierarchy-card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.hierarchy-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.hierarchy-card-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0 0 1rem 0;
+  flex-grow: 1;
+}
+
+.hierarchy-card-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6366f1;
+  transition: gap 0.2s ease;
+}
+
+.hierarchy-item-card:hover .hierarchy-card-action {
+  gap: 0.75rem;
+  color: #4f46e5;
+}
+
+.arrow-indic {
+  font-size: 1rem;
+}
+
+/* Course List View Grid */
+.courses-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .courses-header-section {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .courses-section-title {
+    font-size: 1.75rem;
+  }
+}
